@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap');
+
+/* 호걸단 — 먹(墨)·한지·주홍·청·황. 단청의 오방색을 현대적으로 재해석한 스타일 */
+:root{
+  --ink:#16120f;--paper:#efe6d2;--muted:#6a6252;
+  --red:#c0301d;--blue:#1d4f91;--gold:#e3a82b;--accent:var(--red);
+  --display:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --gungseo:'궁서','궁서체',Gungsuh,GungSeo,'Song Myung','Batang','Noto Serif KR',serif;
+  --body:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;
+  --dancheong:linear-gradient(90deg,#1d4f91 0 20%,#c0301d 20% 40%,#e3a82b 40% 60%,#efe6d2 60% 80%,#16120f 80% 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:#efe6d2}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+body{margin:0;overflow-x:hidden;background-color:var(--paper);color:var(--ink);font-family:var(--body);letter-spacing:-.025em;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(22,18,15,.05) 1px,transparent 1.4px),repeating-linear-gradient(92deg,rgba(120,88,40,.035) 0 1px,transparent 1px 9px),linear-gradient(180deg,rgba(255,255,255,.35),transparent 420px);
+  background-size:6px 6px,auto,auto}
+main{max-width:1040px;margin:0 auto;padding:0 34px}
+
+/* 상단바 */
+.topbar{position:relative;z-index:2;height:76px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#efe6d2}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--dancheong)}
+.brand{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;letter-spacing:-.02em}
+.brand span{display:block;margin-top:6px;font-family:var(--body);font-size:9px;font-weight:700;letter-spacing:.22em;color:var(--gold)}
+.top-note,.back-link{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.back-link{transition:color .2s}.back-link:hover{color:#efe6d2}
+.header-actions{display:flex;align-items:center;gap:22px}
+.sound-toggle{appearance:none;border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:9px 14px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.sound-toggle[hidden]{display:none}
+.sound-toggle:hover,.sound-toggle.is-playing{background:var(--gold);color:var(--ink)}
+.sound-icon{font-size:14px}
+
+/* 공통 타이포 */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 17px;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--accent)}
+.eyebrow::before{content:"";flex:none;width:26px;height:3px;background:currentColor}
+.intro h1,.story-intro h1{margin:0;font-family:var(--gungseo);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+
+/* 메인 인트로 */
+.intro{padding:96px 0 112px}
+.intro h1{font-size:clamp(84px,19vw,200px);text-shadow:.045em .045em 0 var(--gold)}
+.intro-copy{display:inline-block;margin:30px 0 0;padding:9px 16px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--paper);background:var(--ink);transform:rotate(-1.2deg)}
+
+/* 캐릭터 목록 */
+.collection{padding-bottom:120px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:40px;padding-bottom:16px;border-bottom:4px solid var(--ink)}
+.section-head .eyebrow{margin-bottom:8px}
+.section-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.03em}
+.count{padding:8px 12px 6px;font-family:var(--display);font-size:18px;letter-spacing:.06em;color:#efe6d2;background:var(--red);box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg)}
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:52px 44px;padding:0 10px 10px 0}
+.character-card{display:block;position:relative;background:var(--ink);color:#efe6d2;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--red);transition:transform .18s ease,box-shadow .18s ease}
+.character-card:hover,.character-card:focus-visible{transform:translate(-4px,-4px);box-shadow:13px 13px 0 var(--red)}
+.card-art{height:380px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:3px solid var(--gold)}
+.card-art img{width:100%;height:100%;object-fit:contain}
+.card-art img.cover{object-fit:cover;object-position:top center;transition:transform .5s ease}
+.character-card:hover .card-art img.cover{transform:scale(1.04)}
+.card-info{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 22px}
+.card-info .eyebrow{margin-bottom:8px;color:var(--gold)}
+.card-info h3{margin:0;font-family:var(--gungseo);font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.arrow{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#efe6d2;font-size:22px;line-height:1;transition:transform .18s,background .18s,color .18s}
+.character-card:hover .arrow{transform:translate(2px,-2px);background:var(--gold);color:var(--ink)}
+.character-card.is-soon{box-shadow:9px 9px 0 var(--blue)}
+.character-card.is-soon:hover{box-shadow:13px 13px 0 var(--blue)}
+.character-card.is-soon .card-art{background:repeating-linear-gradient(135deg,#e3d8bf 0 14px,#d3c6a6 14px 28px)}
+.card-art .soon{padding:10px 12px 10px 20px;font-family:var(--display);font-size:20px;letter-spacing:.3em;color:var(--ink);background:var(--paper);border:3px solid var(--ink);transform:rotate(-6deg)}
+.card-desc{margin:0;font-size:12px;color:#b6ab91}
+.bottom-note{margin-top:28px;font-size:11px;color:var(--muted)}
+
+/* 만화 페이지: 먹빛 바탕 위에 한지 같은 화면 */
+body.story-page{--paper:#16120f;--ink:#efe6d2;--muted:#b6ab91;--accent:var(--gold);--red:#dc4a31;
+  background-image:radial-gradient(rgba(239,230,210,.05) 1px,transparent 1.4px);background-size:6px 6px}
+.story-intro{padding:72px 0 40px}
+.story-intro h1{font-size:clamp(64px,13vw,128px);text-shadow:.05em .05em 0 var(--red)}
+.story-summary{margin:17px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
+.comic{max-width:760px;margin:0 auto;background:#fff;box-shadow:0 0 0 5px #efe6d2,0 28px 70px rgba(0,0,0,.65)}
+.comic img{display:block;width:100%;height:auto;margin:0}
+.comic.narrow{max-width:400px}
+.comic-soon{max-width:760px;margin:0 auto;padding:120px 0;text-align:center;border:2px dashed var(--gold);background:repeating-linear-gradient(135deg,rgba(239,230,210,.05) 0 14px,transparent 14px 28px)}
+.comic-soon p{margin:0;padding-left:.4em;font-family:var(--display);font-size:24px;letter-spacing:.4em;color:var(--gold)}
+.end-mark{text-align:center;padding:84px 0 100px}
+.end-mark span{display:block;font-family:var(--display);font-size:28px;line-height:1;color:var(--red)}
+.end-mark p{display:table;margin:18px auto 28px;padding:8px 22px 6px 26px;font-family:var(--display);font-size:34px;letter-spacing:.24em;color:var(--red);border:3px solid var(--red);transform:rotate(-4deg)}
+.end-mark a{padding-bottom:5px;font-size:13px;font-weight:700;border-bottom:2px solid var(--gold);transition:color .2s}
+.end-mark a:hover{color:var(--gold)}
+
+/* 하단 */
+footer{position:relative;height:72px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#16120f;color:#b6ab91;font-size:10px;font-weight:700;letter-spacing:.18em}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--dancheong)}
+footer span:first-child{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:-.02em;color:#efe6d2}
+
+@media(max-width:600px){
+  .topbar{height:66px;padding:0 20px}.brand{font-size:24px}.header-actions{gap:12px}
+  .sound-toggle{padding:8px 10px;font-size:10px}.back-link{font-size:9px}
+  main{padding:0 20px}
+  .intro{padding:72px 0 84px}
+  .section-head h2{font-size:32px}
+  .card-grid{grid-template-columns:1fr;gap:40px;padding-right:9px}
+  .card-art{height:320px}
+  .story-intro{padding-top:52px}
+  footer{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition:none!important}.character-card:hover,.character-card:focus-visible{transform:none}
+}
